@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth subtle scrollbars for dense data tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+/* Dedicated printable report is portaled to document.body and hidden on screen */
+@media screen {
+  .print-report-only {
+    display: none;
+  }
+}
+
+.print-report-only {
+  display: none;
+}
+
+/* Dedicated executive print layout: hide #root entirely, show portaled .print-report-only */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  .no-print,
+  .print-hide {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-report-only {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-family: var(--font-sans) !important;
+    font-size: 9pt !important;
+    line-height: 1.38 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-report-only * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+  }
+
+  .pr-header {
+    border-bottom: 1.5px solid #0f172a !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 10px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    gap: 12px !important;
+  }
+
+  .pr-title {
+    font-family: var(--font-display) !important;
+    font-size: 13pt !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+
+  .pr-subtitle {
+    font-size: 8.5pt !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    margin: 2px 0 0 0 !important;
+  }
+
+  .pr-header-meta {
+    text-align: right !important;
+    font-size: 7.75pt !important;
+    color: #334155 !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+  }
+
+  .pr-card {
+    display: block !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 8px 11px !important;
+    margin-bottom: 8px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .pr-card-risk {
+    background: #fef2f2 !important;
+    border: 1px solid #fca5a5 !important;
+  }
+
+  .pr-card-security-warn {
+    background: #fffbeb !important;
+    border: 1px solid #fcd34d !important;
+  }
+
+  .pr-card-security-ok {
+    background: #ecfdf5 !important;
+    border: 1px solid #6ee7b7 !important;
+  }
+
+  .pr-card-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .pr-section-title {
+    font-family: var(--font-display) !important;
+    font-size: 9.5pt !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+  }
+
+  .pr-body {
+    font-size: 8.6pt !important;
+    line-height: 1.38 !important;
+    color: #1e293b !important;
+    margin: 0 !important;
+  }
+
+  .pr-meta {
+    font-size: 8pt !important;
+    color: #334155 !important;
+  }
+
+  .pr-owner {
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+  }
+
+  .pr-strong {
+    font-weight: 700 !important;
+    color: #0f172a !important;
+  }
+
+  .pr-mono {
+    font-family: var(--font-mono) !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  .pr-list {
+    margin: 0 !important;
+    padding-left: 16px !important;
+    color: #1e293b !important;
+  }
+
+  .pr-list li {
+    margin-bottom: 3px !important;
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    color: #1e293b !important;
+  }
+
+  .pr-list li:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .pr-risk-item {
+    list-style: none !important;
+    padding: 5px 0 !important;
+    border-top: 1px solid #fecaca !important;
+  }
+
+  .pr-risk-item:first-child {
+    border-top: none !important;
+    padding-top: 1px !important;
+  }
+
+  .pr-risk-item:last-child {
+    padding-bottom: 1px !important;
+  }
+
+  .pr-badge {
+    display: inline-block !important;
+    border-radius: 4px !important;
+    padding: 1.5px 6px !important;
+    font-size: 7.5pt !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+  }
+
+  .pr-badge-red {
+    color: #991b1b !important;
+    background: #fef2f2 !important;
+    border: 1px solid #f87171 !important;
+  }
+
+  .pr-badge-green {
+    color: #065f46 !important;
+    background: #ecfdf5 !important;
+    border: 1px solid #6ee7b7 !important;
+  }
+
+  .pr-badge-amber {
+    color: #92400e !important;
+    background: #fffbeb !important;
+    border: 1px solid #fbbf24 !important;
+  }
+
+  .pr-metrics-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .pr-metric-box {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    padding: 4px 8px !important;
+    text-align: center !important;
+  }
+
+  .pr-metric-val {
+    font-family: var(--font-mono) !important;
+    font-size: 10.5pt !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    line-height: 1.2 !important;
+  }
+
+  .pr-metric-label {
+    font-size: 7.25pt !important;
+    color: #334155 !important;
+    margin-top: 1px !important;
+  }
+
+  .pr-quarantine-box {
+    background: #ffffff !important;
+    border: 1px solid #fca5a5 !important;
+    border-radius: 4px !important;
+    padding: 6px 8px !important;
+    margin-top: 6px !important;
+    font-size: 7.8pt !important;
+    line-height: 1.35 !important;
+    color: #1e293b !important;
+    word-break: break-word !important;
+  }
+
+  .pr-footer {
+    border-top: 1px solid #cbd5e1 !important;
+    margin-top: 10px !important;
+    padding-top: 6px !important;
+    text-align: center !important;
+    font-size: 7.5pt !important;
+    color: #334155 !important;
+  }
+}

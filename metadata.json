@@ -1,0 +1,6 @@
+{
+  "name": "D Creator Club — AI Weekly OS",
+  "description": "Single-screen operations command center and security-hardened AI weekly brief generator for D Creator Club (Next Chapter by Ko Nay).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
