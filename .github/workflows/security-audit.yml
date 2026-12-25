@@ -23,7 +23,7 @@ jobs:
       - name: Generate lockfile if missing
         run: |
           if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit
+            npm install --package-lock-only --ignore-scripts --no-audit --legacy-peer-deps
           fi
 
       - name: Run npm audit (high and critical)
