@@ -365,11 +365,25 @@ export function draftBlockerReminders(
  * Formats the executive report cleanly for Telegram / Messenger paste.
  */
 export function formatReportForTelegram(report: WeeklyReport): string {
+  const rawPulseLabel = safeStr(report?.tldrHealthPulse?.pulseLabel);
+  const pulseLevel = report?.tldrHealthPulse?.pulseLevel;
+  const pulseEmoji =
+    pulseLevel === 'green'
+      ? '🟢'
+      : pulseLevel === 'amber'
+        ? '🟡'
+        : pulseLevel === 'red'
+          ? '🔴'
+          : '';
+  const hasDotPrefix = ['🟢', '🟡', '🔴'].some((dot) => rawPulseLabel.startsWith(dot));
+  const formattedPulseLabel =
+    hasDotPrefix || !pulseEmoji ? rawPulseLabel : `${pulseEmoji} ${rawPulseLabel}`.trim();
+
   const lines: string[] = [
     `D CREATOR CLUB — WEEKLY BRIEF (${safeStr(report?.weekLabel)})`,
     `For: Ko Nay (Next Chapter) | Mode: ${safeStr(report?.modeBadgeLabel)}`,
     '',
-    `1. TL;DR HEALTH PULSE: ${safeStr(report?.tldrHealthPulse?.pulseLabel)}`,
+    `1. TL;DR HEALTH PULSE: ${formattedPulseLabel}`,
     `• ${safeStr(report?.tldrHealthPulse?.executiveSummary)}`,
     '',
     '2. SHIPPED CONTENT & KEY WINS',
