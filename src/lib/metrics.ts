@@ -8,29 +8,49 @@ import type {
 } from '../types/ops.ts';
 import { scanForPromptInjection } from './security.ts';
 
-export function computeHealthPulse(blockedCount: number, overdueCount: number): HealthPulse {
+export function computeHealthPulse(
+  blockedCount: number,
+  overdueCount: number,
+  flaggedCount = 0,
+): HealthPulse {
   const riskTotal = blockedCount + overdueCount;
-  if (riskTotal === 0) {
+
+  if (riskTotal === 0 && flaggedCount === 0) {
     return {
       level: 'green',
-      label: 'Green - On Track',
-      shortLabel: 'Green',
-      summary: 'No blocked or overdue items across the active sprint.',
+      label: 'On Track',
+      shortLabel: 'On Track',
+      summary: 'No blocked, overdue, or flagged items across the active sprint.',
     };
   }
-  if (riskTotal === 1) {
+
+  if (riskTotal >= 2) {
+    const flaggedNote = flaggedCount > 0 ? `; ${flaggedCount} flagged` : '';
     return {
-      level: 'amber',
-      label: 'Amber - Watch',
-      shortLabel: 'Amber',
-      summary: '1 blocked or overdue item requires owner follow-up this week.',
+      level: 'red',
+      label: 'Action Needed',
+      shortLabel: 'Action Needed',
+      summary: `${riskTotal} critical items (${blockedCount} Blocked, ${overdueCount} Overdue) require Ko Nay or lead intervention${flaggedNote}.`,
     };
   }
+
+  const flaggedLabel = `${flaggedCount} flagged update${flaggedCount === 1 ? '' : 's'}`;
+  let summary: string;
+  if (riskTotal === 1 && flaggedCount > 0) {
+    const riskType = blockedCount === 1 ? 'Blocked' : 'Overdue';
+    summary = `1 critical item (${riskType}) and ${flaggedLabel} require review.`;
+  } else if (riskTotal === 1) {
+    const riskType = blockedCount === 1 ? 'Blocked' : 'Overdue';
+    summary = `1 critical item (${riskType}) requires owner follow-up this week.`;
+  } else {
+    summary = `${flaggedLabel} pending security review before reporting.`;
+  }
+
   return {
-    level: 'red',
-    label: 'Amber / Red - Action Needed',
-    shortLabel: 'Amber / Red',
-    summary: `${riskTotal} critical items (${blockedCount} Blocked, ${overdueCount} Overdue) require Ko Nay or lead intervention.`,
+    level: 'amber',
+    label: 'Needs Review',
+    shortLabel: 'Needs Review',
+    summary,
   };
 }
 
@@ -87,6 +107,6 @@ export function computeKpis(
     teamLeadCount,
     formOnlyCount,
     flaggedUpdatesCount,
-    healthPulse: computeHealthPulse(blockedCount, overdueCount),
+    healthPulse: computeHealthPulse(blockedCount, overdueCount, flaggedUpdatesCount),
   };
 }
