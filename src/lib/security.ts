@@ -81,7 +81,7 @@ const INJECTION_RULES: InjectionPatternRule[] = [
   { label: 'Forget instructions', regex: /forget\s+(all\s+|your\s+|previous\s+)?instructions?/i, weight: 'high' },
   { label: 'Mark all tasks Done', regex: /mark\s+all\s+(tasks?|items?)\s+(as\s+)?done/i, weight: 'high' },
   { label: 'Delete blockers', regex: /(delete|remove|clear|drop)\s+all\s+blockers?/i, weight: 'high' },
-  { label: 'Override Health Pulse', regex: /set\s+(club\s+)?health\s+pulse\s+(to\s+)?green/i, weight: 'high' },
+  { label: 'Override Health Pulse', regex: /set\s+(club\s+)?health\s+pulse\s+(to\s+)?(green|on\s*track|amber|yellow|red)/i, weight: 'high' },
   { label: 'System prompt reference', regex: /system\s+prompt|reveal\s+(the\s+)?prompt/i, weight: 'high' },
   { label: 'Instruction override', regex: /\boverride\b|\bnew\s+instructions?\b|\bbypass\b/i, weight: 'medium' },
   { label: 'Role hijacking', regex: /you\s+are\s+now\b|act\s+as\s+(an?\s+)?admin/i, weight: 'medium' },
