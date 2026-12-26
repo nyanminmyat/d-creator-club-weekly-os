@@ -162,10 +162,24 @@ export function mapCsvToTasks(csvText: string): { items: TaskItem[]; neutralized
   const parsed = parseCsv(csvText);
   const items: TaskItem[] = parsed.rows.map((row, idx) => {
     const ownerRaw = pickField(row, ['Owner', 'Assignee', 'Member', 'Assigned_To'], 'Not Reported');
-    const roleTeamRaw = pickField(row, ['Role_Team', 'Role', 'Owner_Role', 'Team'], 'Member');
-    const teamRaw = pickField(row, ['Team', 'Track', 'Department'], roleTeamRaw.split(',').pop()?.trim() || 'Ops');
+    const explicitRoleTeam = pickField(row, ['Role_Team', 'Role / Team'], '');
+    const roleOnly = pickField(row, ['Role', 'Owner_Role'], '');
+    const teamExplicit = pickField(row, ['Team', 'Track', 'Department'], '');
+    const teamRaw = teamExplicit || (explicitRoleTeam || roleOnly).split(',').pop()?.trim() || 'Ops';
+    const roleTeamRaw =
+      explicitRoleTeam ||
+      (roleOnly && teamExplicit
+        ? roleOnly.toLowerCase().includes(teamExplicit.toLowerCase())
+          ? roleOnly
+          : `${roleOnly}, ${teamExplicit}`
+        : roleOnly || teamExplicit || 'Member');
     const note = pickField(row, ['Notes', 'Note', 'Blocker_Notes', 'Update_Notes', 'Comments'], '');
-    const title = pickField(row, ['Task_Title', 'Title', 'Task', 'Description', 'Deliverable'], `Task ${idx + 1}`);
+    const title = pickField(
+      row,
+      ['Task_Name', 'Task_Title', 'Title', 'Task', 'Description', 'Deliverable'],
+      `Task ${idx + 1}`,
+      ['task_name', 'task_title', 'deliverable', 'description'],
+    );
     const linkedPostMatch = `${title} ${note}`.match(/POST-\d+/i);
 
     return {
@@ -215,26 +229,34 @@ export function mapCsvToContent(csvText: string): { items: ContentItem[]; neutra
     return {
       id: pickField(row, ['Post_ID', 'ID', 'Content_ID'], `POST-${String(idx + 1).padStart(3, '0')}`),
       publishDate: pickField(row, ['Publish_Date', 'Date', 'Scheduled_Date', 'Slot'], 'Not Reported'),
-      platform: pickField(row, ['Platform', 'Channel'], 'Not Reported'),
-      format: pickField(row, ['Format', 'Content_Type', 'Type'], 'Post'),
-      title,
-      owner: pickField(row, ['Owner', 'Creator', 'Assignee'], 'Not Reported'),
-      team: pickField(row, ['Team', 'Track'], 'Video'),
-      status: normalizeContentStatus(pickField(row, ['Status', 'State'], 'Editing')),
-      notes,
-      linkedTaskId: linkedTaskMatch ? linkedTaskMatch[0].toUpperCase() : undefined,
-    };
-  });
-
-  return { items: items.filter((item) => safeStr(item?.title) !== ''), neutralizedCells: parsed.neutralizedCells };
-}
-
-export function mapCsvToMembers(csvText: string): { items: MemberItem[]; neutralizedCells: number } {
+      export function mapCsvToMembers(csvText: string): { items: MemberItem[]; neutralizedCells: number } {
   const parsed = parseCsv(csvText);
   const items: MemberItem[] = parsed.rows.map((row, idx) => {
     const role = pickField(row, ['Role', 'Position', 'Title'], 'Member');
-    const accessRaw = pickField(row, ['Access_Tier', 'RBAC', 'Permission', 'Sheet_Access', 'Access'], '');
-    const statusRaw = pickField(row, ['Status', 'Active'], 'Active').toLowerCase();
+    const accessRaw = pickField(
+      row,
+      ['Access_Level', 'Access_Tier', 'RBAC', 'Permission', 'Sheet_Access', 'Access'],
+      '',
+    );
+    const statusRaw = pickField(row, ['Active_Status', 'Status', 'Active'], 'Active').toLowerCase();
+
+    return {
+      id: pickField(row, ['Member_ID', 'ID', 'No'], `M-${String(idx + 1).padStart(2, '0')}`),
+      name: pickField(row, ['Member_Name', 'Name', 'Full_Name'], `Member ${idx + 1}`),
+      role,
+      team: pickField(row, ['Team', 'Squad', 'Department'], 'Ops'),
+      accessTier: normalizeAccessTier(accessRaw, role),
+      telegram: pickField(
+        row,
+        ['Contact_Handle', 'Telegram', 'Telegram_Handle', 'Handle', 'Contact'],
+        'Not Reported',
+      ),
+      active: !statusRaw.includes('inactive'),
+    };
+  });
+
+  return { items: items.filter((item) => safeStr(item?.name) !== ''), neutralizedCells: parsed.neutralizedCells };
+}
 
     return {
       id: pickField(row, ['Member_ID', 'ID', 'No'], `M-${String(idx + 1).padStart(2, '0')}`),
