@@ -229,7 +229,21 @@ export function mapCsvToContent(csvText: string): { items: ContentItem[]; neutra
     return {
       id: pickField(row, ['Post_ID', 'ID', 'Content_ID'], `POST-${String(idx + 1).padStart(3, '0')}`),
       publishDate: pickField(row, ['Publish_Date', 'Date', 'Scheduled_Date', 'Slot'], 'Not Reported'),
-      export function mapCsvToMembers(csvText: string): { items: MemberItem[]; neutralizedCells: number } {
+      platform: pickField(row, ['Platform', 'Channel'], 'Not Reported'),
+      format: pickField(row, ['Format', 'Content_Type', 'Type'], 'Post'),
+      title,
+      owner: pickField(row, ['Owner', 'Creator', 'Assignee'], 'Not Reported'),
+      team: pickField(row, ['Team', 'Track'], 'Video'),
+      status: normalizeContentStatus(pickField(row, ['Status', 'State'], 'Editing')),
+      notes,
+      linkedTaskId: linkedTaskMatch ? linkedTaskMatch[0].toUpperCase() : undefined,
+    };
+  });
+
+  return { items: items.filter((item) => safeStr(item?.title) !== ''), neutralizedCells: parsed.neutralizedCells };
+}
+
+export function mapCsvToMembers(csvText: string): { items: MemberItem[]; neutralizedCells: number } {
   const parsed = parseCsv(csvText);
   const items: MemberItem[] = parsed.rows.map((row, idx) => {
     const role = pickField(row, ['Role', 'Position', 'Title'], 'Member');
@@ -251,20 +265,6 @@ export function mapCsvToContent(csvText: string): { items: ContentItem[]; neutra
         ['Contact_Handle', 'Telegram', 'Telegram_Handle', 'Handle', 'Contact'],
         'Not Reported',
       ),
-      active: !statusRaw.includes('inactive'),
-    };
-  });
-
-  return { items: items.filter((item) => safeStr(item?.name) !== ''), neutralizedCells: parsed.neutralizedCells };
-}
-
-    return {
-      id: pickField(row, ['Member_ID', 'ID', 'No'], `M-${String(idx + 1).padStart(2, '0')}`),
-      name: pickField(row, ['Member_Name', 'Name', 'Full_Name'], `Member ${idx + 1}`),
-      role,
-      team: pickField(row, ['Team', 'Squad', 'Department'], 'Ops'),
-      accessTier: normalizeAccessTier(accessRaw, role),
-      telegram: pickField(row, ['Telegram', 'Telegram_Handle', 'Handle', 'Contact'], 'Not Reported'),
       active: !statusRaw.includes('inactive'),
     };
   });
