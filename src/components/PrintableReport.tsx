@@ -8,11 +8,23 @@ interface PrintableReportProps {
 
 function getBadgeClass(status: string): string {
   const s = safeStr(status).toLowerCase();
-  if (s.includes('green') || s === 'done' || s === 'posted' || s === 'ready') {
-    return 'pr-badge pr-badge-green';
-  }
-  if (s.includes('blocked') || s.includes('overdue') || s.includes('red') || s.includes('flagged')) {
+  if (
+    s.includes('blocked') ||
+    s.includes('overdue') ||
+    s.includes('action needed') ||
+    s.includes('red') ||
+    s.includes('flagged')
+  ) {
     return 'pr-badge pr-badge-red';
+  }
+  if (
+    s.includes('on track') ||
+    s.includes('green') ||
+    s === 'done' ||
+    s === 'posted' ||
+    s === 'ready'
+  ) {
+    return 'pr-badge pr-badge-green';
   }
   return 'pr-badge pr-badge-amber';
 }
