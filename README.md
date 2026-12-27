@@ -15,6 +15,10 @@ Prepared by **Nyan Min Myat** (Founder & CTO, M2 Console Technology).
 | **Prompts & System Instructions (Google Doc)** | [D Creator Club AI Ops — Prompts & System Instructions](https://docs.google.com/document/d/11u50grLlz3_NuNse_aOzb9SO1XY8mX5VH6uJz2ey6fs/edit) |
 | **Walkthrough Video (Deliverable 2)** | [D Creator Club (AI Weekly OS) Walkthrough Video (Google Drive, Viewer)](https://drive.google.com/file/d/1A943fNm6oVgty0zBa-6s3P2U0emYlxDE/view?usp=sharing) |
 
+## Project Summary (Problem, Users & Next Improvements)
+
+D Creator Club AI Weekly OS solves a common student-club breakdown where task ownership, deadlines, and blocker updates get lost across scattered chat threads, forcing leads to spend hours chasing statuses every weekend. Built for a 22-member operating team—1 President/Admin, 4 Team Leads (Video, Design, Copy, Community), 17 general members submitting 30-second Friday Google Form updates, and Ko Nay receiving a 1-minute weekly executive brief—the live Vercel pilot uses read-only Google Sheet CSV sync, least-privilege RBAC, strict CSP/security headers, and prompt-injection quarantine with zero client-side API keys. Next, I plan to move from the deterministic Verified Demo Engine to live Gemini API synthesis through an optional `/api/generate-report` Vercel Serverless Function proxy, automate Friday 2:00 PM MMT Telegram reminders via Google Apps Script, add a `Weekly_Reports_Archive` tab for multi-week trend tracking, and introduce authenticated write-back and live social metrics sync as the club scales beyond 50 members.
+
 ## System Architecture & Operating Flow
 
 `30-Sec Google Form (Members)` -> `Google Sheet (Read-Only Data Layer)` -> `Weekly OS Web App (Sanitization, RBAC & AI Guardrail Layer)` -> `1-Minute Weekly Brief for Ko Nay (Telegram / Print-to-PDF)`
