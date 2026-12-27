@@ -13,6 +13,7 @@ Prepared by **Nyan Min Myat** (Founder & CTO, M2 Console Technology).
 | **Live Data Layer (Google Sheet — Viewer)** | [D Creator Club — Weekly OS Sheet](https://docs.google.com/spreadsheets/d/1t232I2qx8LBqdCyogj6F4oGZZDUUO6SnAKfOnMgDZsw/edit) |
 | **30-Sec Member Update Form (Google Form)** | [D Creator Club — Weekly Update Form](https://docs.google.com/forms/d/e/1FAIpQLScsZfbv6FpRcXmujwY4qptrqeMmc0XSwuMmBUanXQ-mHA36Vw/viewform) |
 | **Prompts & System Instructions (Google Doc)** | [D Creator Club AI Ops — Prompts & System Instructions](https://docs.google.com/document/d/11u50grLlz3_NuNse_aOzb9SO1XY8mX5VH6uJz2ey6fs/edit) |
+| **Walkthrough Video (Deliverable 2)** | [D Creator Club (AI Weekly OS) Walkthrough Video (Google Drive, Viewer)](https://drive.google.com/file/d/1A943fNm6oVgty0zBa-6s3P2U0emYlxDE/view?usp=sharing) |
 
 ## System Architecture & Operating Flow
 
